@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.javaboy.vhr.mapper.CostAlertMapper">
+    <resultMap id="BaseResultMap" type="org.javaboy.vhr.model.CostAlert">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="type" property="type" jdbcType="VARCHAR"/>
+        <result column="target_id" property="targetId" jdbcType="INTEGER"/>
+        <result column="year" property="year" jdbcType="INTEGER"/>
+        <result column="month" property="month" jdbcType="INTEGER"/>
+        <result column="alert_level" property="alertLevel" jdbcType="VARCHAR"/>
+        <result column="alert_message" property="alertMessage" jdbcType="VARCHAR"/>
+        <result column="alert_time" property="alertTime" jdbcType="TIMESTAMP"/>
+        <result column="processed" property="processed" jdbcType="BIT"/>
+        <result column="processed_time" property="processedTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id, type, target_id, year, month, alert_level, alert_message, alert_time, processed, processed_time
+    </sql>
+    <select id="getAllCostAlerts" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_alert
+    </select>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_alert
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from cost_alert
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" parameterType="org.javaboy.vhr.model.CostAlert">
+        insert into cost_alert (id, type, target_id, 
+          year, month, alert_level, 
+          alert_message, alert_time, processed, 
+          processed_time)
+        values (#{id,jdbcType=INTEGER}, #{type,jdbcType=VARCHAR}, #{targetId,jdbcType=INTEGER}, 
+          #{year,jdbcType=INTEGER}, #{month,jdbcType=INTEGER}, #{alertLevel,jdbcType=VARCHAR}, 
+          #{alertMessage,jdbcType=VARCHAR}, #{alertTime,jdbcType=TIMESTAMP}, #{processed,jdbcType=BIT}, 
+          #{processedTime,jdbcType=TIMESTAMP})
+    </insert>
+    <insert id="insertSelective" parameterType="org.javaboy.vhr.model.CostAlert">
+        insert into cost_alert
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="type != null">
+                type,
+            </if>
+            <if test="targetId != null">
+                target_id,
+            </if>
+            <if test="year != null">
+                year,
+            </if>
+            <if test="month != null">
+                month,
+            </if>
+            <if test="alertLevel != null">
+                alert_level,
+            </if>
+            <if test="alertMessage != null">
+                alert_message,
+            </if>
+            <if test="alertTime != null">
+                alert_time,
+            </if>
+            <if test="processed != null">
+                processed,
+            </if>
+            <if test="processedTime != null">
+                processed_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="type != null">
+                #{type,jdbcType=VARCHAR},
+            </if>
+            <if test="targetId != null">
+                #{targetId,jdbcType=INTEGER},
+            </if>
+            <if test="year != null">
+                #{year,jdbcType=INTEGER},
+            </if>
+            <if test="month != null">
+                #{month,jdbcType=INTEGER},
+            </if>
+            <if test="alertLevel != null">
+                #{alertLevel,jdbcType=VARCHAR},
+            </if>
+            <if test="alertMessage != null">
+                #{alertMessage,jdbcType=VARCHAR},
+            </if>
+            <if test="alertTime != null">
+                #{alertTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="processed != null">
+                #{processed,jdbcType=BIT},
+            </if>
+            <if test="processedTime != null">
+                #{processedTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="org.javaboy.vhr.model.CostAlert">
+        update cost_alert
+        <set>
+            <if test="type != null">
+                type = #{type,jdbcType=VARCHAR},
+            </if>
+            <if test="targetId != null">
+                target_id = #{targetId,jdbcType=INTEGER},
+            </if>
+            <if test="year != null">
+                year = #{year,jdbcType=INTEGER},
+            </if>
+            <if test="month != null">
+                month = #{month,jdbcType=INTEGER},
+            </if>
+            <if test="alertLevel != null">
+                alert_level = #{alertLevel,jdbcType=VARCHAR},
+            </if>
+            <if test="alertMessage != null">
+                alert_message = #{alertMessage,jdbcType=VARCHAR},
+            </if>
+            <if test="alertTime != null">
+                alert_time = #{alertTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="processed != null">
+                processed = #{processed,jdbcType=BIT},
+            </if>
+            <if test="processedTime != null">
+                processed_time = #{processedTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="org.javaboy.vhr.model.CostAlert">
+        update cost_alert
+        set type = #{type,jdbcType=VARCHAR}, 
+          target_id = #{targetId,jdbcType=INTEGER}, 
+          year = #{year,jdbcType=INTEGER}, 
+          month = #{month,jdbcType=INTEGER}, 
+          alert_level = #{alertLevel,jdbcType=VARCHAR}, 
+          alert_message = #{alertMessage,jdbcType=VARCHAR}, 
+          alert_time = #{alertTime,jdbcType=TIMESTAMP}, 
+          processed = #{processed,jdbcType=BIT}, 
+          processed_time = #{processedTime,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <select id="getCostAlertsByTypeTargetYearMonth" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_alert
+        where type = #{type,jdbcType=VARCHAR}
+        and target_id = #{targetId,jdbcType=INTEGER}
+        and year = #{year,jdbcType=INTEGER}
+        and month = #{month,jdbcType=INTEGER}
+    </select>
+    <select id="getCostAlertsByYearAndMonth" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_alert
+        where year = #{year,jdbcType=INTEGER}
+        and month = #{month,jdbcType=INTEGER}
+        order by alert_time desc
+    </select>
+    <select id="getUnprocessedCostAlerts" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_alert
+        where processed = 0
+        order by alert_time desc
+    </select>
+    <update id="processCostAlert">
+        update cost_alert
+        set processed = 1,
+            processed_time = CURRENT_TIMESTAMP
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.javaboy.vhr.mapper.CostBudgetMapper">
+    <resultMap id="BaseResultMap" type="org.javaboy.vhr.model.CostBudget">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="type" property="type" jdbcType="VARCHAR"/>
+        <result column="target_id" property="targetId" jdbcType="INTEGER"/>
+        <result column="year" property="year" jdbcType="INTEGER"/>
+        <result column="month" property="month" jdbcType="INTEGER"/>
+        <result column="salary_budget" property="salaryBudget" jdbcType="DECIMAL"/>
+        <result column="social_security_budget" property="socialSecurityBudget" jdbcType="DECIMAL"/>
+        <result column="training_budget" property="trainingBudget" jdbcType="DECIMAL"/>
+        <result column="total_budget" property="totalBudget" jdbcType="DECIMAL"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id, type, target_id, year, month, salary_budget, social_security_budget, training_budget, total_budget, create_time, update_time
+    </sql>
+    <select id="getAllCostBudgets" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_budget
+    </select>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_budget
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from cost_budget
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" parameterType="org.javaboy.vhr.model.CostBudget">
+        insert into cost_budget (id, type, target_id, 
+          year, month, salary_budget, 
+          social_security_budget, training_budget, total_budget, 
+          create_time, update_time)
+        values (#{id,jdbcType=INTEGER}, #{type,jdbcType=VARCHAR}, #{targetId,jdbcType=INTEGER}, 
+          #{year,jdbcType=INTEGER}, #{month,jdbcType=INTEGER}, #{salaryBudget,jdbcType=DECIMAL}, 
+          #{socialSecurityBudget,jdbcType=DECIMAL}, #{trainingBudget,jdbcType=DECIMAL}, #{totalBudget,jdbcType=DECIMAL}, 
+          #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+    <insert id="insertSelective" parameterType="org.javaboy.vhr.model.CostBudget">
+        insert into cost_budget
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="type != null">
+                type,
+            </if>
+            <if test="targetId != null">
+                target_id,
+            </if>
+            <if test="year != null">
+                year,
+            </if>
+            <if test="month != null">
+                month,
+            </if>
+            <if test="salaryBudget != null">
+                salary_budget,
+            </if>
+            <if test="socialSecurityBudget != null">
+                social_security_budget,
+            </if>
+            <if test="trainingBudget != null">
+                training_budget,
+            </if>
+            <if test="totalBudget != null">
+                total_budget,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="updateTime != null">
+                update_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="type != null">
+                #{type,jdbcType=VARCHAR},
+            </if>
+            <if test="targetId != null">
+                #{targetId,jdbcType=INTEGER},
+            </if>
+            <if test="year != null">
+                #{year,jdbcType=INTEGER},
+            </if>
+            <if test="month != null">
+                #{month,jdbcType=INTEGER},
+            </if>
+            <if test="salaryBudget != null">
+                #{salaryBudget,jdbcType=DECIMAL},
+            </if>
+            <if test="socialSecurityBudget != null">
+                #{socialSecurityBudget,jdbcType=DECIMAL},
+            </if>
+            <if test="trainingBudget != null">
+                #{trainingBudget,jdbcType=DECIMAL},
+            </if>
+            <if test="totalBudget != null">
+                #{totalBudget,jdbcType=DECIMAL},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="org.javaboy.vhr.model.CostBudget">
+        update cost_budget
+        <set>
+            <if test="type != null">
+                type = #{type,jdbcType=VARCHAR},
+            </if>
+            <if test="targetId != null">
+                target_id = #{targetId,jdbcType=INTEGER},
+            </if>
+            <if test="year != null">
+                year = #{year,jdbcType=INTEGER},
+            </if>
+            <if test="month != null">
+                month = #{month,jdbcType=INTEGER},
+            </if>
+            <if test="salaryBudget != null">
+                salary_budget = #{salaryBudget,jdbcType=DECIMAL},
+            </if>
+            <if test="socialSecurityBudget != null">
+                social_security_budget = #{socialSecurityBudget,jdbcType=DECIMAL},
+            </if>
+            <if test="trainingBudget != null">
+                training_budget = #{trainingBudget,jdbcType=DECIMAL},
+            </if>
+            <if test="totalBudget != null">
+                total_budget = #{totalBudget,jdbcType=DECIMAL},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="org.javaboy.vhr.model.CostBudget">
+        update cost_budget
+        set type = #{type,jdbcType=VARCHAR}, 
+          target_id = #{targetId,jdbcType=INTEGER}, 
+          year = #{year,jdbcType=INTEGER}, 
+          month = #{month,jdbcType=INTEGER}, 
+          salary_budget = #{salaryBudget,jdbcType=DECIMAL}, 
+          social_security_budget = #{socialSecurityBudget,jdbcType=DECIMAL}, 
+          training_budget = #{trainingBudget,jdbcType=DECIMAL}, 
+          total_budget = #{totalBudget,jdbcType=DECIMAL}, 
+          create_time = #{createTime,jdbcType=TIMESTAMP}, 
+          update_time = #{updateTime,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <select id="getCostBudgetByTypeTargetYearMonth" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_budget
+        where type = #{type,jdbcType=VARCHAR}
+        and target_id = #{targetId,jdbcType=INTEGER}
+        and year = #{year,jdbcType=INTEGER}
+        and month = #{month,jdbcType=INTEGER}
+    </select>
+    <select id="getCostBudgetsByTypeAndTargetId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_budget
+        where type = #{type,jdbcType=VARCHAR}
+        and target_id = #{targetId,jdbcType=INTEGER}
+        order by year desc, month desc
+    </select>
+    <select id="getCostBudgetsByYearAndMonth" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_budget
+        where year = #{year,jdbcType=INTEGER}
+        and month = #{month,jdbcType=INTEGER}
+        order by type, target_id
+    </select>
+</mapper>
