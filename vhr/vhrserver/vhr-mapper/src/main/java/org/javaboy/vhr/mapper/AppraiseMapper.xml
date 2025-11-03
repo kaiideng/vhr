@@ -103,4 +103,19 @@
       remark = #{remark,jdbcType=VARCHAR}
     where id = #{id,jdbcType=INTEGER}
   </update>
+  
+  <select id="getAppraisesByEid" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+    select 
+    <include refid="Base_Column_List" />
+    from appraise
+    where eid = #{eid,jdbcType=INTEGER}
+    order by appDate desc
+  </select>
+  
+  <select id="getAllAppraises" resultMap="BaseResultMap" >
+    select 
+    <include refid="Base_Column_List" />
+    from appraise
+    order by appDate desc
+  </select>
 </mapper>
