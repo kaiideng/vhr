@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.javaboy.vhr.mapper.CostRecordMapper">
+    <resultMap id="BaseResultMap" type="org.javaboy.vhr.model.CostRecord">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="employee_id" property="employeeId" jdbcType="INTEGER"/>
+        <result column="year" property="year" jdbcType="INTEGER"/>
+        <result column="month" property="month" jdbcType="INTEGER"/>
+        <result column="salary_amount" property="salaryAmount" jdbcType="DECIMAL"/>
+        <result column="social_security_amount" property="socialSecurityAmount" jdbcType="DECIMAL"/>
+        <result column="training_amount" property="trainingAmount" jdbcType="DECIMAL"/>
+        <result column="total_amount" property="totalAmount" jdbcType="DECIMAL"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <resultMap id="CostSummaryResultMap" type="org.javaboy.vhr.model.CostSummary">
+        <result column="department_id" property="departmentId" jdbcType="INTEGER"/>
+        <result column="position_id" property="positionId" jdbcType="INTEGER"/>
+        <result column="year" property="year" jdbcType="INTEGER"/>
+        <result column="month" property="month" jdbcType="INTEGER"/>
+        <result column="total_salary" property="totalSalary" jdbcType="DECIMAL"/>
+        <result column="total_social_security" property="totalSocialSecurity" jdbcType="DECIMAL"/>
+        <result column="total_training" property="totalTraining" jdbcType="DECIMAL"/>
+        <result column="total_cost" property="totalCost" jdbcType="DECIMAL"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id, employee_id, year, month, salary_amount, social_security_amount, training_amount, total_amount, create_time
+    </sql>
+    <select id="getAllCostRecords" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_record
+    </select>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_record
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from cost_record
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" parameterType="org.javaboy.vhr.model.CostRecord">
+        insert into cost_record (id, employee_id, year, 
+          month, salary_amount, social_security_amount, 
+          training_amount, total_amount, create_time)
+        values (#{id,jdbcType=INTEGER}, #{employeeId,jdbcType=INTEGER}, #{year,jdbcType=INTEGER}, 
+          #{month,jdbcType=INTEGER}, #{salaryAmount,jdbcType=DECIMAL}, #{socialSecurityAmount,jdbcType=DECIMAL}, 
+          #{trainingAmount,jdbcType=DECIMAL}, #{totalAmount,jdbcType=DECIMAL}, #{createTime,jdbcType=TIMESTAMP})
+    </insert>
+    <insert id="insertSelective" parameterType="org.javaboy.vhr.model.CostRecord">
+        insert into cost_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="employeeId != null">
+                employee_id,
+            </if>
+            <if test="year != null">
+                year,
+            </if>
+            <if test="month != null">
+                month,
+            </if>
+            <if test="salaryAmount != null">
+                salary_amount,
+            </if>
+            <if test="socialSecurityAmount != null">
+                social_security_amount,
+            </if>
+            <if test="trainingAmount != null">
+                training_amount,
+            </if>
+            <if test="totalAmount != null">
+                total_amount,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="employeeId != null">
+                #{employeeId,jdbcType=INTEGER},
+            </if>
+            <if test="year != null">
+                #{year,jdbcType=INTEGER},
+            </if>
+            <if test="month != null">
+                #{month,jdbcType=INTEGER},
+            </if>
+            <if test="salaryAmount != null">
+                #{salaryAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="socialSecurityAmount != null">
+                #{socialSecurityAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="trainingAmount != null">
+                #{trainingAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="totalAmount != null">
+                #{totalAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="org.javaboy.vhr.model.CostRecord">
+        update cost_record
+        <set>
+            <if test="employeeId != null">
+                employee_id = #{employeeId,jdbcType=INTEGER},
+            </if>
+            <if test="year != null">
+                year = #{year,jdbcType=INTEGER},
+            </if>
+            <if test="month != null">
+                month = #{month,jdbcType=INTEGER},
+            </if>
+            <if test="salaryAmount != null">
+                salary_amount = #{salaryAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="socialSecurityAmount != null">
+                social_security_amount = #{socialSecurityAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="trainingAmount != null">
+                training_amount = #{trainingAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="totalAmount != null">
+                total_amount = #{totalAmount,jdbcType=DECIMAL},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="org.javaboy.vhr.model.CostRecord">
+        update cost_record
+        set employee_id = #{employeeId,jdbcType=INTEGER}, 
+          year = #{year,jdbcType=INTEGER}, 
+          month = #{month,jdbcType=INTEGER}, 
+          salary_amount = #{salaryAmount,jdbcType=DECIMAL}, 
+          social_security_amount = #{socialSecurityAmount,jdbcType=DECIMAL}, 
+          training_amount = #{trainingAmount,jdbcType=DECIMAL}, 
+          total_amount = #{totalAmount,jdbcType=DECIMAL}, 
+          create_time = #{createTime,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <select id="getCostRecordsByEmployeeId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_record
+        where employee_id = #{employeeId,jdbcType=INTEGER}
+        order by year desc, month desc
+    </select>
+    <select id="getCostRecordsByYearAndMonth" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_record
+        where year = #{year,jdbcType=INTEGER}
+        and month = #{month,jdbcType=INTEGER}
+        order by employee_id
+    </select>
+    <select id="getCostRecordsByEmployeeIdYearAndMonth" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from cost_record
+        where employee_id = #{employeeId,jdbcType=INTEGER}
+        and year = #{year,jdbcType=INTEGER}
+        and month = #{month,jdbcType=INTEGER}
+    </select>
+    <select id="getCostSummaryByYearAndMonth" resultMap="CostSummaryResultMap">
+        select
+        department_id,
+        position_id,
+        year,
+        month,
+        total_salary,
+        total_social_security,
+        total_training,
+        total_cost
+        from cost_summary
+        where year = #{year,jdbcType=INTEGER}
+        and month = #{month,jdbcType=INTEGER}
+    </select>
+    <select id="getCostSummaryByDepartmentIdYearAndMonth" resultMap="CostSummaryResultMap">
+        select
+        department_id,
+        position_id,
+        year,
+        month,
+        total_salary,
+        total_social_security,
+        total_training,
+        total_cost
+        from cost_summary
+        where department_id = #{departmentId,jdbcType=INTEGER}
+        and year = #{year,jdbcType=INTEGER}
+        and month = #{month,jdbcType=INTEGER}
+    </select>
+    <select id="getCostSummaryByPositionIdYearAndMonth" resultMap="CostSummaryResultMap">
+        select
+        department_id,
+        position_id,
+        year,
+        month,
+        total_salary,
+        total_social_security,
+        total_training,
+        total_cost
+        from cost_summary
+        where position_id = #{positionId,jdbcType=INTEGER}
+        and year = #{year,jdbcType=INTEGER}
+        and month = #{month,jdbcType=INTEGER}
+    </select>
+</mapper>
